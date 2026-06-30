@@ -1,0 +1,29 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===== Clients collection =====
+    match /clients/{clientId} {
+      // Public read/write for now — tighten this with Firebase Auth when ready.
+      allow read, write: if true;
+
+      // Cascade-deleted subcollections (if any) can be handled here.
+    }
+
+    // ===== Payments collection =====
+    match /payments/{paymentId} {
+      allow read, write: if true;
+    }
+
+    // ===== Deliveries collection =====
+    match /deliveries/{deliveryId} {
+      allow read, write: if true;
+    }
+
+    // ===== Default deny for any other collection =====
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
